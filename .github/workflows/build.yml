@@ -1,0 +1,48 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Cordova
+        run: npm install -g cordova
+
+      - name: Initialize Cordova & Build APK
+        run: |
+          mkdir app_build
+          cp -r www app_build/
+          cd app_build
+          cordova create temp_proj com.khalid.kotakassistant "Kotak Bank Assistant"
+          rm -rf temp_proj/www
+          mv www temp_proj/
+          cp ../icon.png temp_proj/icon.png
+          sed -i 's/<\/widget>/    <icon src="icon.png" \/>\n<\/widget>/' temp_proj/config.xml
+          cd temp_proj
+          cordova platform add android
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+          cordova build android
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kotak-Bank-Assistant-APK
+          path: app_build/temp_proj/platforms/android/app/build/outputs/apk/debug/app-debug.apk
