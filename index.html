@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khalid Banking Services</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: #f0f4f8; color: #1e293b; padding: 16px; }
+    .header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      padding: 22px 16px;
+      border-radius: 14px;
+      text-align: center;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .header h1 { font-size: 20px; font-weight: 700; letter-spacing: 0.5px; }
+    .header p { font-size: 13px; color: #cbd5e1; margin-top: 4px; }
+
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
+    }
+    .service-title { font-size: 17px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+    .service-desc { font-size: 13px; color: #64748b; margin-bottom: 14px; }
+
+    .qr-box {
+      text-align: center;
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px dashed #94a3b8;
+      margin-bottom: 14px;
+    }
+    .qr-box img { width: 160px; height: 160px; object-fit: contain; border-radius: 8px; }
+    .qr-note { font-size: 12px; color: #475569; margin-top: 6px; font-weight: 600; }
+
+    .input-group { margin-bottom: 12px; }
+    .input-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+    .input-group input:focus { border-color: #2563eb; }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn-paid { background: #16a34a; color: #ffffff; }
+    .btn-whatsapp { background: #25D366; color: #ffffff; margin-top: 10px; display: none; }
+    .link-box {
+      display: none;
+      margin-top: 12px;
+      padding: 10px;
+      background: #eff6ff;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #1d4ed8;
+      word-break: break-all;
+    }
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 24px;
+      padding-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Welcome To Khalid Banking Services</h1>
+    <p>Fast &amp; Trusted Banking Assistance</p>
+  </div>
+
+  <!-- Service 1: Debit Card -->
+  <div class="card">
+    <div class="service-title">1. Debit Card Apply</div>
+    <div class="service-desc">Naya Debit Card apply karne ke liye QR scan karke payment karein.</div>
+    <div class="qr-box">
+      <!-- Apne QR code ki image ka path ya URL yahan dalein -->
+      <img src="qr-code.png" alt="Payment QR Code">
+      <div class="qr-note">Scan &amp; Pay Service Charge</div>
+    </div>
+    <div class="input-group">
+      <input type="tel" id="phone-debit" placeholder="Customer WhatsApp Number (e.g. 9876543210)" maxlength="10">
+    </div>
+    <button class="btn btn-paid" onclick="confirmPayment('debit')">Payment Received - Generate Link</button>
+    <div class="link-box" id="link-debit"></div>
+    <a class="btn btn-whatsapp" id="wa-debit" href="#" target="_blank">Send Link on WhatsApp</a>
+  </div>
+
+  <!-- Service 2: Chequebook -->
+  <div class="card">
+    <div class="service-title">2. Chequebook Apply</div>
+    <div class="service-desc">Nayi Chequebook request ke liye QR scan karke payment karein.</div>
+    <div class="qr-box">
+      <img src="qr-code.png" alt="Payment QR Code">
+      <div class="qr-note">Scan &amp; Pay Service Charge</div>
+    </div>
+    <div class="input-group">
+      <input type="tel" id="phone-cheque" placeholder="Customer WhatsApp Number (e.g. 9876543210)" maxlength="10">
+    </div>
+    <button class="btn btn-paid" onclick="confirmPayment('cheque')">Payment Received - Generate Link</button>
+    <div class="link-box" id="link-cheque"></div>
+    <a class="btn btn-whatsapp" id="wa-cheque" href="#" target="_blank">Send Link on WhatsApp</a>
+  </div>
+
+  <!-- Service 3: Passbook -->
+  <div class="card">
+    <div class="service-title">3. Passbook Apply</div>
+    <div class="service-desc">Passbook update ya nayi passbook ke liye QR scan karke payment karein.</div>
+    <div class="qr-box">
+      <img src="qr-code.png" alt="Payment QR Code">
+      <div class="qr-note">Scan &amp; Pay Service Charge</div>
+    </div>
+    <div class="input-group">
+      <input type="tel" id="phone-passbook" placeholder="Customer WhatsApp Number (e.g. 9876543210)" maxlength="10">
+    </div>
+    <button class="btn btn-paid" onclick="confirmPayment('passbook')">Payment Received - Generate Link</button>
+    <div class="link-box" id="link-passbook"></div>
+    <a class="btn btn-whatsapp" id="wa-passbook" href="#" target="_blank">Send Link on WhatsApp</a>
+  </div>
+
+  <div class="footer">Developed by Khalid Chaudhary</div>
+
+  <script>
+    // Official Kotak Mahindra Bank Portal Link
+    const kotakOfficialUrl = "https://www.kotak.com/en/personal-banking/cards/debit-cards.html";
+    const serviceLinks = {
+      debit: "https://www.kotak.com/en/personal-banking/cards/debit-cards.html",
+      cheque: "https://www.kotak.com/en/digital-banking/ways-to-bank/net-banking.html",
+      passbook: "https://www.kotak.com/en/digital-banking/ways-to-bank/mobile-banking.html"
+    };
+
+    const serviceNames = {
+      debit: "Debit Card Apply",
+      cheque: "Chequebook Apply",
+      passbook: "Passbook Service"
+    };
+
+    function confirmPayment(type) {
+      const phoneInput = document.getElementById("phone-" + type).value.trim();
+      if (phoneInput.length !== 10 || isNaN(phoneInput)) {
+        alert("Kripya customer ka 10-digit WhatsApp number dalein.");
+        return;
+      }
+
+      const targetLink = serviceLinks[type];
+      const linkBox = document.getElementById("link-" + type);
+      const waBtn = document.getElementById("wa-" + type);
+
+      linkBox.style.display = "block";
+      linkBox.innerText = "Generated Link: " + targetLink;
+
+      const message = `Namaste! Khalid Banking Services se aapki ${serviceNames[type]} request ke liye official Kotak Bank link: ${targetLink}`;
+      const waUrl = `https://wa.me/91${phoneInput}?text=${encodeURIComponent(message)}`;
+
+      waBtn.href = waUrl;
+      waBtn.style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
