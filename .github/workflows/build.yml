@@ -31,11 +31,11 @@ jobs:
           mkdir app_build
           cp -r www app_build/
           cd app_build
-          cordova create temp_proj com.khalid.kotakassistant "Kotak Bank Assistant"
+          cordova create temp_proj com.khalid.kotakassistant "Kotak Seva"
           rm -rf temp_proj/www
           mv www temp_proj/
           cp ../icon.png temp_proj/icon.png
-          sed -i 's/<\/widget>/    <icon src="icon.png" \/>\n<\/widget>/' temp_proj/config.xml
+          sed -i 's/<\/widget>/    <icon src="icon.png" \/>\n    <preference name="SplashScreenDelay" value="0" \/>\n    <preference name="AndroidWindowSplashScreenAnimatedIcon" value="icon.png" \/>\n<\/widget>/' temp_proj/config.xml
           cd temp_proj
           cordova platform add android
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
@@ -46,3 +46,4 @@ jobs:
         with:
           name: Kotak-Bank-Assistant-APK
           path: app_build/temp_proj/platforms/android/app/build/outputs/apk/debug/app-debug.apk
+          
